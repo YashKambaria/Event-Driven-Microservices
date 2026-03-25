@@ -1,0 +1,5 @@
+/.idea/
+/email-service/src/test/
+/order-service/src/main/resources/application.yaml
+/stock-service/src/main/resources/application.yaml
+.DS_Store
