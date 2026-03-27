@@ -16,8 +16,16 @@ public class EmailService {
 	private JavaMailSender javaMailSender;
 	
 	public void createEmail(OrderEvent order){
-		String subject="Order Placed";
-		String body="Dear Customer your order that is "+order.getOrder().getName()+" Quantity "+order.getOrder().getQty()+" has been placed successfully ";
+		String subject = "Order Confirmation";
+		
+		String body = "Dear Customer,\n\n"
+				+ "Your order has been placed successfully.\n\n"
+				+ "Order Details:\n"
+				+ "Product Name: " + order.getOrder().getName() + "\n"
+				+ "Quantity: " + order.getOrder().getQty() + "\n"
+				+ "Total Price: ₹" + order.getOrder().getTotalPrice() + "\n\n"
+				+ "Thank you for shopping with us!\n\n"
+				+ "Best regards,\n";
 		sendEmail(order.getOrder().getEmail(),subject,body);
 	}
 	

@@ -1,6 +1,8 @@
 package net.learningkafka.stockservice.controller;
 
 
+import net.learningkafka.basedomain.dto.Order;
+import net.learningkafka.basedomain.dto.StockEntity;
 import net.learningkafka.stockservice.dto.StockDto;
 import net.learningkafka.stockservice.service.StockService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +52,21 @@ public class StockController {
 		}
 		else{
 			return ResponseEntity.ok(all);
+		}
+	}
+	
+	@PostMapping("/validateAndupdate")
+	public ResponseEntity<StockEntity> validateAndUpdate(@RequestBody Order order){
+		//handle the endpoint here not writing the logic here
+		//order preprosseing is not done and handled yer like trim the space or handling hte special characters which can do suspicious actions....
+		
+		
+		StockEntity product=stockService.validate(order);
+		if(product==null){
+			return ResponseEntity.badRequest().build();
+		}
+		else{
+			return ResponseEntity.ok(product);
 		}
 	}
 }
