@@ -16,4 +16,6 @@ public class OrderConsumer {
 	public void consume(OrderEvent event){
 		log.info(String.format("Order Received => %s",event));
 	}
+	
+	
 }

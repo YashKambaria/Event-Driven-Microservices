@@ -3,3 +3,4 @@
 /order-service/src/main/resources/application.yaml
 /stock-service/src/main/resources/application.yaml
 .DS_Store
+/email-service/src/main/resources/application.yaml
