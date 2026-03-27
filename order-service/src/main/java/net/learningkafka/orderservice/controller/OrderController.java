@@ -24,6 +24,7 @@ public class OrderController {
 	@PostMapping("/orders")
 	public String placeOrder(@RequestBody Order order){
 		
+		
 		order.setOrderId(UUID.randomUUID().toString());
 		
 		OrderEvent orderEvent=new OrderEvent();
@@ -31,11 +32,7 @@ public class OrderController {
 		orderEvent.setMessage("order status is pending ");
 		orderEvent.setOrder(order);
 		
-		
 		orderProducer.sendMessage(orderEvent);
-		
-		
-		
 		return "Order placed Succesfully";
 	}
 }
