@@ -9,9 +9,10 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 
-@EqualsAndHashCode(callSuper = true)
+
 @Document(collection = "stocks")
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class StockDto extends StockEntity{
 	@Id
 	private ObjectId id;
